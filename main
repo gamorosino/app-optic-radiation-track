@@ -42,6 +42,7 @@ if [ -z "$LGN_LH" ]; then
         fi
         mkdir -p "${WORK_DIR}/freesurfer_subject"
         cp -R "${FREESURFER}"/* "${WORK_DIR}/freesurfer_subject/"
+        mkdir -p "${WORK_DIR}/freesurfer_subject/scripts"
         singularity exec -e \
             --bind "${PARENT_DIR}:${PARENT_DIR}" \
             --bind "$(pwd)/license.txt:/usr/local/freesurfer/license.txt" \
