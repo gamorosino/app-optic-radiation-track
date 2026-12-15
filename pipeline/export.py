@@ -1,24 +1,26 @@
 """
 Export results:
-  - output/wmc/classification.mat   (scipy-compatible struct)
-  - output/wmc/tracts/*.json        (Brainlife tract visualization)
+  - tcks/tcks/*.tck and tcks/tcks.json (Brainlife neuro/tcks)
+  - wmc/classification.mat             (scipy-compatible struct)
+  - wmc/tracts/*.json                  (Brainlife tract visualization)
   - output_fibercounts.txt
   - product.json
 """
 
 import json
 import os
+
 import numpy as np
 import scipy.io as sio
 from dipy.io.streamline import save_tck
-from dipy.io.stateful_tractogram import Space
 
 
 def export_results(classification, paths, config):
-    out        = config.get("output_dir", ".")
+    # The output ID and the directory required inside neuro/tcks are both "tcks".
+    tcks_root  = os.path.join(config.get("output_dir", "."), "tcks")
     wmc_dir    = paths["out_wmc"]
     tracts_dir = os.path.join(wmc_dir, "tracts")
-    tcks_dir   = os.path.join(out, "tcks")
+    tcks_dir   = os.path.join(tcks_root, "tcks")
     os.makedirs(tracts_dir, exist_ok=True)
     os.makedirs(tcks_dir, exist_ok=True)
 
@@ -33,7 +35,7 @@ def export_results(classification, paths, config):
             tract_names.append(name)
             fiber_counts[name] = len(sft.streamlines)
 
-            # Save individual .tck per tract (wmc/tracts and tcks/)
+            # Save individual .tck per tract (wmc/tracts and tcks/tcks)
             tck_path = os.path.join(tracts_dir, f"{name}.tck")
             save_tck(sft, tck_path, bbox_valid_check=False)
             save_tck(sft, os.path.join(tcks_dir, f"{name}.tck"),
@@ -53,9 +55,10 @@ def export_results(classification, paths, config):
         {"name": n, "filename": f"{n}.tck", "nfibers": fiber_counts[n]}
         for n in tract_names
     ]
-    with open(os.path.join(out, "tcks.json"), "w") as f:
+    index_path = os.path.join(tcks_root, "tcks.json")
+    with open(index_path, "w") as f:
         json.dump(tcks_meta, f, indent=2)
-    print(f"  tcks.json written to {os.path.join(out, 'tcks.json')}")
+    print(f"  tcks.json written to {index_path}")
 
     # classification.mat  (mirrors MATLAB wmc structure)
     _save_classification_mat(
@@ -108,8 +111,8 @@ def _save_classification_mat(out_path, tract_names, classification):
 
     index_list = []
     tract_idx = 1
-    for hemi, bands in classification.items():
-        for band_name, sft in bands.items():
+    for bands in classification.values():
+        for sft in bands.values():
             n = len(sft.streamlines)
             index_list.extend([tract_idx] * n)
             tract_idx += 1
