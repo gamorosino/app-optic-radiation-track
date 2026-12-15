@@ -123,7 +123,8 @@ All parameters are provided via `config.json` (or via CLI flags in `main_cli.sh`
 
 | Path                          | Description                                            |
 |-------------------------------|--------------------------------------------------------|
-| `tcks/<name>.tck`             | Per-bundle tractograms                                 |
+| `tcks/tcks/<name>.tck`        | Per-bundle tractograms                                 |
+| `tcks/tcks.json`              | Bundle names, filenames and streamline counts          |
 | `track/track.tck`             | Full tractogram used for segmentation                  |
 | `wmc/classification.mat`      | Tract classification struct (Brainlife `wmc` datatype) |
 | `wmc/tracts/<name>.tck`       | Per-bundle tractograms (wmc copy)                      |
@@ -208,7 +209,7 @@ T1 + FreeSurfer + pRF (eccentricity, varea)
     │       └── OR_{hemi}_ecc_{lo}_{hi}.tck  per band
     │
     └── Export
-            ├── tcks/  +  output/wmc/
+            ├── tcks/ (tcks/*.tck and tcks.json) and wmc/
             ├── QC images (axial / coronal / sagittal)
             └── product.json  (base64 QC + tract metadata)
 ```
