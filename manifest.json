@@ -38,13 +38,26 @@
     "lmax10":      {"type": "input", "input_id": "csd",        "file_id": "lmax10"},
     "lmax12":      {"type": "input", "input_id": "csd",        "file_id": "lmax12"},
     "lmax14":      {"type": "input", "input_id": "csd",        "file_id": "lmax14"},
+    "tractogram":      {"type": "string",  "default": null,     "desc": "Pre-computed tractogram; skips tckgen entirely"},
     "algorithm":       {"type": "string",  "default": "iFOD2",  "enum": ["iFOD2", "iFOD1", "SD_Stream", "FACT", "Tensor_Det", "Tensor_Prob", "dipy_prob", "dipy_det", "dipy_eudx", "dipy_pft"], "desc": "Tracking algorithm (MRtrix3 or DIPY)"},
+    "seed_based":      {"type": "boolean", "default": true,     "desc": "Seed from LGN, include V1 as waypoint"},
     "pft_back_dist":   {"type": "number",  "default": 2,        "desc": "PFT back-tracking distance in mm (dipy_pft only)"},
     "pft_front_dist":  {"type": "number",  "default": 1,        "desc": "PFT front-tracking distance in mm (dipy_pft only)"},
     "pft_particles":   {"type": "integer", "default": 15,       "desc": "Number of particles per streamline (dipy_pft only)"},
     "pft_max_cross":   {"type": "integer", "default": 1,        "desc": "Max number of crossings per voxel (dipy_pft only)"},
     "n_streamlines":        {"type": "integer", "default": 5000,     "desc": "Target number of streamlines"},
     "sift2":           {"type": "boolean", "default": true,     "desc": "Apply SIFT2 weights (MRtrix only)"},
-    "clean_streamlines":    {"type": "boolean", "default": true,     "desc": "Apply anatomical fiber cleaning"}
+    "clean_streamlines":    {"type": "boolean", "default": true,     "desc": "Apply anatomical fiber cleaning"},
+    "step_size":       {"type": "number",  "default": 0.5,      "desc": "Tacking step size (mm)"},
+    "max_angle":       {"type": "number",  "default": 45,       "desc": "Maximum turning angle (degrees)"},
+    "min_length":      {"type": "number",  "default": 10,       "desc": "Minimum streamline length (mm)"},
+    "max_length":      {"type": "number",  "default": 250,      "desc": "Maximum streamline length (mm)"},
+    "ecc_bins":        {"type": "string",  "default": "0-3,3-7,7-15,15-30,30-50,50-90",     "desc": "Eccentricity intervals as lo-hi pairs"},
+    "ends_only":       {"type": "boolean", "default": true,     "desc": "Match ROIs at streamline endpoints only"},
+    "hemispheres":     {"type": "array",  "default": ["lh","rh"],    "desc": "Hemispheres to process"},
+    "clean_max_iter":  {"type": "integer", "default": 5,        "desc": "Maximum cleaning iterations"},
+    "clean_min_streamlines":       {"type": "integer",  "default": 10,    "desc": "Minimum fibers before stopping cleaning"},
+    "nthreads":        {"type": "integer",  "default": 1,       "desc": "Number of threads for MRtrix3"},
+    "force":           {"type": "boolean",  "default": false,    "desc": "Recompute all intermediate files"}
   }
 }
